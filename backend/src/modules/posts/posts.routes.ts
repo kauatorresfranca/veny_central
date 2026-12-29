@@ -1,11 +1,13 @@
-import type { FastifyInstance } from "fastify";
+import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
+import { z } from "zod";
+import { criarPost, listarPosts, idPost, mudarEtapa, postResposta, erro } from "./posts.schema";
 import { and, asc, eq, getTableColumns, gte, lt, sql } from "drizzle-orm";
 import { db } from "../../db/index";
 import { posts } from "../../db/schema";
 
 const colunas = {
   ...getTableColumns(posts),
-  situacao: sql<string>`CASE
+  situacao: sql<"publicado" | "pronto" | "atrasado" | "atencao" | "com_folga">`CASE
     WHEN ${posts.etapa} = 'publicado' THEN 'publicado'
     WHEN ${posts.etapa} = 'pronto' THEN 'pronto'
     WHEN ${posts.prazo} < CURRENT_DATE THEN 'atrasado'
@@ -13,60 +15,32 @@ const colunas = {
     ELSE 'com_folga' END`,
 };
 
-const texto = { type: "string" };
-const data = { type: "string", format: "date" };
 
-const criar = {
-  body: {
-    type: "object",
-    required: ["titulo", "formato", "midia", "data_publicacao", "prazo"],
-    properties: {
-      titulo: texto, formato: texto, midia: texto,
-      data_publicacao: data, prazo: data,
-    },
-  },
-};
+export const postsRoutes: FastifyPluginAsyncZod = async (app) => {
+  app.post("/", { schema: { body: criarPost, response: { 201: postResposta } } },
+    async (req, reply) => {
+      const [novo] = await db.insert(posts).values(req.body).returning(colunas);
+      return reply.code(201).send(novo);
+    });
 
-const listar = {
-  querystring: {
-    type: "object",
-    required: ["mes"],
-    properties: { mes: { type: "string", pattern: "^\\d{4}-(0[1-9]|1[0-2])$" } },
-  },
-};
+  app.get("/", { schema: { querystring: listarPosts, response: { 200: z.array(postResposta) } } },
+    async (req) => {
+      const inicio = `${req.query.mes}-01`;
+      return db.select(colunas).from(posts)
+        .where(and(
+          gte(posts.data_publicacao, inicio),
+          lt(posts.data_publicacao, sql`${inicio}::date + INTERVAL '1 month'`),
+        ))
+        .orderBy(asc(posts.data_publicacao));
+    });
 
-const mudarEtapa = {
-  params: { type: "object", properties: { id: { type: "integer" } } },
-  body: { type: "object", required: ["etapa"], properties: { etapa: texto } },
-};
-
-export async function postsRoutes(app: FastifyInstance) {
-  app.post<{ Body: typeof posts.$inferInsert }>("/", { schema: criar }, async (req, reply) => {
-    const { titulo, formato, midia, data_publicacao, prazo } = req.body;
-    const [novo] = await db.insert(posts)
-      .values({ titulo, formato, midia, data_publicacao, prazo })
-      .returning(colunas);
-    return reply.code(201).send(novo);
-  });
-
-  app.get<{ Querystring: { mes: string } }>("/", { schema: listar }, async (req) => {
-    const inicio = `${req.query.mes}-01`;
-    return db.select(colunas).from(posts)
-      .where(and(
-        gte(posts.data_publicacao, inicio),
-        lt(posts.data_publicacao, sql`${inicio}::date + INTERVAL '1 month'`),
-      ))
-      .orderBy(asc(posts.data_publicacao));
-  });
-
-  app.patch<{ Params: { id: number }; Body: { etapa: typeof posts.$inferSelect.etapa } }>(
-    "/:id/etapa", { schema: mudarEtapa }, async (req, reply) => {
-      const [post] = await db.update(posts)
-        .set({ etapa: req.body.etapa })
+  app.patch("/:id/etapa",
+    { schema: { params: idPost, body: mudarEtapa, response: { 200: postResposta, 404: erro } } },
+    async (req, reply) => {
+      const [post] = await db.update(posts).set(req.body)
         .where(eq(posts.id, req.params.id))
         .returning(colunas);
       if (!post) return reply.code(404).send({ erro: "Post não encontrado" });
-      return post;
-    }
-  );
-}
+      return reply.send(post);
+    });
+};
