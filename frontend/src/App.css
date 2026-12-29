@@ -6,3 +6,4 @@ article { display: grid; gap: 6px; padding: 8px; margin-bottom: 8px; border: 1px
 .atencao { border-left-color: #e90; }
 .com_folga, .pronto { border-left-color: #2a2; }
 .publicado { border-left-color: #888; }
+form { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }

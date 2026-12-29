@@ -1,7 +1,9 @@
+import NovoPost from "./NovoPost";
 import { useEffect, useState } from "react";
 import "./App.css";
 
-type Post = {
+
+export type Post = {
   id: number; titulo: string; formato: string; midia: "foto" | "video";
   etapa: string; data_publicacao: string; situacao: string;
 };
@@ -61,6 +63,7 @@ export default function App() {
         <h1>Semana de {inicio.toLocaleDateString("pt-BR")}</h1>
         <button onClick={() => setInicio(somaDias(inicio, 7))}>Próxima →</button>
       </header>
+      <NovoPost onCriado={(novo) => setPosts((lista) => [...lista, novo])} />
       {erro && <p>{erro}</p>}
       <div className="semana">
         {dias.map((dia) => (
