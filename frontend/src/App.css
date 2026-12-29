@@ -1,0 +1,8 @@
+body { font-family: system-ui, sans-serif; margin: 16px; }
+header { display: flex; justify-content: space-between; align-items: center; }
+.semana { display: grid; grid-template-columns: repeat(7, minmax(130px, 1fr)); gap: 8px; overflow-x: auto; }
+article { display: grid; gap: 6px; padding: 8px; margin-bottom: 8px; border: 1px solid #ccc; border-left: 6px solid; border-radius: 6px; }
+.atrasado { border-left-color: #d33; }
+.atencao { border-left-color: #e90; }
+.com_folga, .pronto { border-left-color: #2a2; }
+.publicado { border-left-color: #888; }

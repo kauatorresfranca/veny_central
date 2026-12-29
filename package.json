@@ -1,0 +1,5 @@
+{
+  "name": "veny-central",
+  "private": true,
+  "workspaces": ["backend", "frontend"]
+}
