@@ -32,3 +32,15 @@ export const postResposta = criarPost.safeExtend({
 });
 
 export const erro = z.object({ erro: z.string() });
+
+// data de hoje (AAAA-MM-DD) no horário de Maceió
+const hoje = () =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "America/Maceio" }).format(new Date());
+
+export const criarPostNovo = criarPost
+  .refine((p) => p.data_publicacao >= hoje(), {
+    path: ["data_publicacao"], message: "A publicação não pode ser no passado",
+  })
+  .refine((p) => p.prazo >= hoje(), {
+    path: ["prazo"], message: "O prazo não pode ser no passado",
+  });

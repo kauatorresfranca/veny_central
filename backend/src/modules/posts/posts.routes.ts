@@ -1,6 +1,6 @@
 import type { FastifyPluginAsyncZod } from "fastify-type-provider-zod";
 import { z } from "zod";
-import { criarPost, listarPosts, idPost, mudarEtapa, postResposta, erro } from "./posts.schema";
+import { criarPostNovo, listarPosts, idPost, mudarEtapa, postResposta, erro } from "./posts.schema";
 import { and, asc, eq, getTableColumns, gte, lt, sql } from "drizzle-orm";
 import { db } from "../../db/index";
 import { posts } from "../../db/schema";
@@ -17,7 +17,7 @@ const colunas = {
 
 
 export const postsRoutes: FastifyPluginAsyncZod = async (app) => {
-  app.post("/", { schema: { body: criarPost, response: { 201: postResposta } } },
+  app.post("/", { schema: { body: criarPostNovo, response: { 201: postResposta } } },
     async (req, reply) => {
       const [novo] = await db.insert(posts).values(req.body).returning(colunas);
       return reply.code(201).send(novo);

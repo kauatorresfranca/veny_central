@@ -8,7 +8,8 @@ import "./posts.css";
 
 export default function CalendarioPage() {
   const [inicio, setInicio] = useState(() => segundaDe(new Date()));
-  const [criando, setCriando] = useState(false);
+  // null = painel fechado; "" = aberto sem data; "AAAA-MM-DD" = aberto no dia
+  const [novoEm, setNovoEm] = useState<string | null>(null);
   const { posts, erro, criar, mudarEtapa } = usePosts(inicio);
 
   const dias = Array.from({ length: 7 }, (_, i) => somaDias(inicio, i));
@@ -20,16 +21,15 @@ export default function CalendarioPage() {
       <header>
         <h1>{curta(inicio)} a {curta(somaDias(inicio, 6))}</h1>
         <div className="acoes">
-          <button onClick={() => setInicio(somaDias(inicio, -7))} aria-label="Semana anterior">‹</button>
-          <button onClick={() => setInicio(segundaDe(new Date()))}>Hoje</button>
-          <button onClick={() => setInicio(somaDias(inicio, 7))} aria-label="Próxima semana">›</button>
-          <button className="principal" onClick={() => setCriando(!criando)}>
-            {criando ? "Fechar" : "Novo post"}
-          </button>
+          <div className="segmento">
+            <button onClick={() => setInicio(somaDias(inicio, -7))} aria-label="Semana anterior">‹</button>
+            <button onClick={() => setInicio(segundaDe(new Date()))}>Hoje</button>
+            <button onClick={() => setInicio(somaDias(inicio, 7))} aria-label="Próxima semana">›</button>
+          </div>
+          <button className="principal" onClick={() => setNovoEm("")}>Novo post</button>
         </div>
       </header>
       <ResumoSemana posts={daSemana} />
-      {criando && <NovoPostForm onCriar={criar} />}
       {erro && <p role="alert">{erro}</p>}
       <div className="semana">
         {dias.map((dia) => (
@@ -38,9 +38,13 @@ export default function CalendarioPage() {
             dia={dia}
             posts={daSemana.filter((p) => p.data_publicacao === iso(dia))}
             onMudarEtapa={mudarEtapa}
+            onNovo={() => setNovoEm(iso(dia))}
           />
         ))}
       </div>
+      {novoEm !== null && (
+        <NovoPostForm key={novoEm} dataInicial={novoEm} onCriar={criar} onFechar={() => setNovoEm(null)} />
+      )}
     </main>
   );
 }
