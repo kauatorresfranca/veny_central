@@ -1,15 +1,17 @@
 import type { FastifyInstance } from "fastify";
-import { pool } from "../../db";
+import { and, asc, eq, getTableColumns, gte, lt, sql } from "drizzle-orm";
+import { db } from "../../db/index";
+import { posts } from "../../db/schema";
 
-const SITUACAO = `
-  CASE
-    WHEN etapa = 'publicado' THEN 'publicado'
-    WHEN etapa = 'pronto' THEN 'pronto'
-    WHEN prazo < CURRENT_DATE THEN 'atrasado'
-    WHEN prazo - CURRENT_DATE <= 2 THEN 'atencao'
-    ELSE 'com_folga'
-  END AS situacao
-`;
+const colunas = {
+  ...getTableColumns(posts),
+  situacao: sql<string>`CASE
+    WHEN ${posts.etapa} = 'publicado' THEN 'publicado'
+    WHEN ${posts.etapa} = 'pronto' THEN 'pronto'
+    WHEN ${posts.prazo} < CURRENT_DATE THEN 'atrasado'
+    WHEN ${posts.prazo} - CURRENT_DATE <= 2 THEN 'atencao'
+    ELSE 'com_folga' END`,
+};
 
 const texto = { type: "string" };
 const data = { type: "string", format: "date" };
@@ -39,37 +41,32 @@ const mudarEtapa = {
 };
 
 export async function postsRoutes(app: FastifyInstance) {
-  app.post<{ Body: Record<string, string> }>("/", { schema: criar }, async (req, reply) => {
+  app.post<{ Body: typeof posts.$inferInsert }>("/", { schema: criar }, async (req, reply) => {
     const { titulo, formato, midia, data_publicacao, prazo } = req.body;
-    const { rows } = await pool.query(
-      `INSERT INTO posts (titulo, formato, midia, data_publicacao, prazo)
-       VALUES ($1, $2, $3, $4, $5) RETURNING *, ${SITUACAO}`,
-      [titulo, formato, midia, data_publicacao, prazo]
-    );
-    return reply.code(201).send(rows[0]);
+    const [novo] = await db.insert(posts)
+      .values({ titulo, formato, midia, data_publicacao, prazo })
+      .returning(colunas);
+    return reply.code(201).send(novo);
   });
 
   app.get<{ Querystring: { mes: string } }>("/", { schema: listar }, async (req) => {
-    const { rows } = await pool.query(
-      `SELECT *, ${SITUACAO} FROM posts
-       WHERE data_publicacao >= $1::date
-         AND data_publicacao < $1::date + INTERVAL '1 month'
-       ORDER BY data_publicacao`,
-      [`${req.query.mes}-01`]
-    );
-    return rows;
+    const inicio = `${req.query.mes}-01`;
+    return db.select(colunas).from(posts)
+      .where(and(
+        gte(posts.data_publicacao, inicio),
+        lt(posts.data_publicacao, sql`${inicio}::date + INTERVAL '1 month'`),
+      ))
+      .orderBy(asc(posts.data_publicacao));
   });
 
-  app.patch<{ Params: { id: number }; Body: { etapa: string } }>(
-    "/:id/etapa",
-    { schema: mudarEtapa },
-    async (req, reply) => {
-      const { rows } = await pool.query(
-        `UPDATE posts SET etapa = $1 WHERE id = $2 RETURNING *, ${SITUACAO}`,
-        [req.body.etapa, req.params.id]
-      );
-      if (!rows[0]) return reply.code(404).send({ erro: "Post não encontrado" });
-      return rows[0];
+  app.patch<{ Params: { id: number }; Body: { etapa: typeof posts.$inferSelect.etapa } }>(
+    "/:id/etapa", { schema: mudarEtapa }, async (req, reply) => {
+      const [post] = await db.update(posts)
+        .set({ etapa: req.body.etapa })
+        .where(eq(posts.id, req.params.id))
+        .returning(colunas);
+      if (!post) return reply.code(404).send({ erro: "Post não encontrado" });
+      return post;
     }
   );
 }

@@ -1,0 +1,100 @@
+{
+  "id": "8ea1d488-97da-4210-aa10-30877f7d65a0",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.posts": {
+      "name": "posts",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "titulo": {
+          "name": "titulo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "formato": {
+          "name": "formato",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "midia": {
+          "name": "midia",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "etapa": {
+          "name": "etapa",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'a_fazer'"
+        },
+        "data_publicacao": {
+          "name": "data_publicacao",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prazo": {
+          "name": "prazo",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "formato_valido": {
+          "name": "formato_valido",
+          "value": "\"posts\".\"formato\" IN ('reels','post','stories','comunidade')"
+        },
+        "midia_valida": {
+          "name": "midia_valida",
+          "value": "\"posts\".\"midia\" IN ('foto','video')"
+        },
+        "etapa_valida": {
+          "name": "etapa_valida",
+          "value": "\"posts\".\"etapa\" IN ('a_fazer','gerando_imagens','gerando_video','edicao','pronto','publicado')"
+        },
+        "prazo_antes": {
+          "name": "prazo_antes",
+          "value": "\"posts\".\"prazo\" <= \"posts\".\"data_publicacao\""
+        },
+        "etapa_video": {
+          "name": "etapa_video",
+          "value": "\"posts\".\"midia\" = 'video' OR \"posts\".\"etapa\" <> 'gerando_video'"
+        },
+        "reels_video": {
+          "name": "reels_video",
+          "value": "\"posts\".\"formato\" <> 'reels' OR \"posts\".\"midia\" = 'video'"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

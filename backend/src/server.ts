@@ -4,7 +4,8 @@ import { postsRoutes } from "./modules/posts/posts.routes";
 const app = Fastify({ logger: true });
 
 app.setErrorHandler((err: FastifyError, req, reply) => {
-  if (/^2[23]/.test(err.code ?? "")) {
+  const codigo = (err.cause as { code?: string })?.code ?? err.code ?? "";
+  if (/^2[23]/.test(codigo)) {
     return reply.code(400).send({ erro: "Dados inválidos" });
   }
   if (err.statusCode && err.statusCode < 500) {
