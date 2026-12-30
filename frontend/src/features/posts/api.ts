@@ -17,3 +17,6 @@ export const listarPosts = (mes: string) => pedir<Post[]>(`/posts?mes=${mes}`);
 export const criarPost = (post: NovoPost) => pedir<Post>("/posts", "POST", post);
 export const mudarEtapa = (id: number, etapa: Etapa) =>
   pedir<Post>(`/posts/${id}/etapa`, "PATCH", { etapa });
+export const arquivar = (id: number, arquivado: boolean) =>
+  pedir<Post>(`/posts/${id}/arquivado`, "PATCH", { arquivado });
+export const listarArquivados = () => pedir<Post[]>("/posts/arquivados");

@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { check, date, pgTable, serial, text } from "drizzle-orm/pg-core";
+import { check, date, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
 
 export const posts = pgTable("posts", {
   id: serial("id").primaryKey(),
@@ -10,6 +10,8 @@ export const posts = pgTable("posts", {
     .notNull().default("a_fazer"),
   data_publicacao: date("data_publicacao").notNull(),
   prazo: date("prazo").notNull(),
+  // vazio = ativo; com data = arquivado (e quando)
+  arquivado_em: timestamp("arquivado_em", { withTimezone: true }),
 }, (t) => [
   check("formato_valido", sql`${t.formato} IN ('reels','post','stories','comunidade')`),
   check("midia_valida", sql`${t.midia} IN ('foto','video')`),

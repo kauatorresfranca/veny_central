@@ -1,0 +1,6 @@
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 12px; }
+.filtros button { border-radius: 99px; color: var(--suave); }
+.filtros button b { margin-left: 6px; color: var(--texto); }
+.filtros button[aria-pressed="true"], .filtros button[aria-pressed="true"]:hover:enabled { background: var(--texto); color: #000; }
+.filtros button[aria-pressed="true"] b { color: #000; }
+.filtros select { margin-left: auto; }

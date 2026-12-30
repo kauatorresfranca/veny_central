@@ -10,7 +10,7 @@ const GRUPOS: { titulo: string; modulos: Modulo[] }[] = [
   { titulo: "Visão geral", modulos: [{ nome: "Dashboard", icone: LayoutDashboard }] },
   { titulo: "Marketing", modulos: [
     { nome: "Calendário de posts", icone: CalendarDays, ativo: true },
-    { nome: "Influenciadores", icone: Megaphone },
+    { nome: "Influenciadores", icone: Megaphone, },
   ] },
   { titulo: "Operação", modulos: [
     { nome: "Tarefas", icone: ListChecks },

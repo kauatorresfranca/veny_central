@@ -44,3 +44,5 @@ export const criarPostNovo = criarPost
   .refine((p) => p.prazo >= hoje(), {
     path: ["prazo"], message: "O prazo não pode ser no passado",
   });
+
+export const mudarArquivado = z.object({ arquivado: z.boolean() });
