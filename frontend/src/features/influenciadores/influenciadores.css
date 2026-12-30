@@ -1,0 +1,5 @@
+.tabela { overflow-x: auto; background: var(--vidro); border: 1px solid var(--borda); border-radius: 16px; }
+.tabela table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+.tabela th, .tabela td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--borda); }
+.tabela th { color: var(--suave); font-weight: 500; }
+.tabela td small { display: block; color: var(--suave); }

@@ -1,5 +1,7 @@
 import { sql } from "drizzle-orm";
 import { check, date, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
+export * from "./influenciadoresSchema";
+export * from "./tarefas";
 
 export const posts = pgTable("posts", {
   id: serial("id").primaryKey(),

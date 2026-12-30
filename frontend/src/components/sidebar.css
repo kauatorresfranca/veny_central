@@ -2,7 +2,9 @@
 .sidebar nav { gap: 18px; }
 .sidebar .grupo { display: grid; gap: 2px; }
 .sidebar .grupo p { margin: 0 10px 4px; font-size: .75rem; color: var(--suave); }
-.sidebar .grupo button { justify-content: flex-start; gap: 10px; padding: 8px 10px; white-space: nowrap; }
+.sidebar .grupo button, .sidebar .grupo a { display: flex; align-items: center; justify-content: flex-start; gap: 10px; padding: 8px 10px; white-space: nowrap; }
+.sidebar .grupo a { color: var(--texto); text-decoration: none; border-radius: 10px; }
+.sidebar .grupo a.active { background: rgba(255,255,255,.13); }
 
 @media (max-width: 760px) {
   .sidebar { position: static; height: auto; }

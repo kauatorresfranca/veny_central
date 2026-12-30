@@ -2,18 +2,19 @@ import {
   CalendarDays, LayoutDashboard, ListChecks, Megaphone,
   Package, Truck, UserPlus, Users, type LucideIcon,
 } from "lucide-react";
+import { NavLink } from "react-router";
 import "./sidebar.css";
 
-type Modulo = { nome: string; icone: LucideIcon; ativo?: boolean };
+type Modulo = { nome: string; icone: LucideIcon; rota?: string };
 
 const GRUPOS: { titulo: string; modulos: Modulo[] }[] = [
   { titulo: "Visão geral", modulos: [{ nome: "Dashboard", icone: LayoutDashboard }] },
   { titulo: "Marketing", modulos: [
-    { nome: "Calendário de posts", icone: CalendarDays, ativo: true },
-    { nome: "Influenciadores", icone: Megaphone, },
+    { nome: "Calendário de posts", icone: CalendarDays, rota: "/calendario" },
+    { nome: "Influenciadores", icone: Megaphone, rota: "/influenciadores" },
   ] },
   { titulo: "Operação", modulos: [
-    { nome: "Tarefas", icone: ListChecks },
+    { nome: "Tarefas", icone: ListChecks, rota: "/tarefas" },
     { nome: "Estoque", icone: Package },
     { nome: "Logística", icone: Truck },
   ] },
@@ -31,17 +32,12 @@ export default function Sidebar() {
         {GRUPOS.map((grupo) => (
           <div key={grupo.titulo} className="grupo">
             <p>{grupo.titulo}</p>
-            {grupo.modulos.map(({ nome, icone: Icone, ativo }) => (
-              <button
-                key={nome}
-                disabled={!ativo}
-                aria-current={ativo ? "page" : undefined}
-                title={ativo ? undefined : "Em breve"}
-              >
-                <Icone size={17} strokeWidth={1.7} aria-hidden />
-                {nome}
-              </button>
-            ))}
+            {grupo.modulos.map(({ nome, icone: Icone, rota }) => {
+              const conteudo = <><Icone size={17} strokeWidth={1.7} aria-hidden />{nome}</>;
+              return rota
+                ? <NavLink key={nome} to={rota}>{conteudo}</NavLink>
+                : <button key={nome} disabled title="Em breve">{conteudo}</button>;
+            })}
           </div>
         ))}
       </nav>

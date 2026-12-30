@@ -1,6 +1,8 @@
 import Fastify, { type FastifyError } from "fastify";
-import { postsRoutes } from "./modules/posts/posts.routes";
 import { validatorCompiler, serializerCompiler, hasZodFastifySchemaValidationErrors } from "fastify-type-provider-zod";
+import { postsRoutes } from "./modules/posts/posts.routes";
+import { influenciadoresRoutes } from "./modules/influenciadores/influenciadores.routes";
+import { tarefasRoutes } from "./modules/tarefas/tarefas.routes";
 
 const app = Fastify({ logger: true });
 
@@ -24,6 +26,9 @@ app.setErrorHandler((err: FastifyError, req, reply) => {
 
 app.setValidatorCompiler(validatorCompiler);
 app.setSerializerCompiler(serializerCompiler);
-app.register(postsRoutes, { prefix: "/posts" });
+
+app.register(postsRoutes, { prefix: "api/posts" });
+app.register(influenciadoresRoutes, { prefix: "/api/influenciadores" });
+app.register(tarefasRoutes, { prefix: "/api/tarefas" });
 
 await app.listen({ port: 3000 });

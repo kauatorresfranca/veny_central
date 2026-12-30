@@ -1,0 +1,276 @@
+{
+  "id": "df18d4b1-1234-4cbc-a801-19029f28a14d",
+  "prevId": "62580209-b9cf-4298-8089-d3bb18bc48da",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.posts": {
+      "name": "posts",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "titulo": {
+          "name": "titulo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "formato": {
+          "name": "formato",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "midia": {
+          "name": "midia",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "etapa": {
+          "name": "etapa",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'a_fazer'"
+        },
+        "data_publicacao": {
+          "name": "data_publicacao",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "prazo": {
+          "name": "prazo",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "arquivado_em": {
+          "name": "arquivado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "formato_valido": {
+          "name": "formato_valido",
+          "value": "\"posts\".\"formato\" IN ('reels','post','stories','comunidade')"
+        },
+        "midia_valida": {
+          "name": "midia_valida",
+          "value": "\"posts\".\"midia\" IN ('foto','video')"
+        },
+        "etapa_valida": {
+          "name": "etapa_valida",
+          "value": "\"posts\".\"etapa\" IN ('a_fazer','gerando_imagens','gerando_video','edicao','pronto','publicado')"
+        },
+        "prazo_antes": {
+          "name": "prazo_antes",
+          "value": "\"posts\".\"prazo\" <= \"posts\".\"data_publicacao\""
+        },
+        "etapa_video": {
+          "name": "etapa_video",
+          "value": "\"posts\".\"midia\" = 'video' OR \"posts\".\"etapa\" <> 'gerando_video'"
+        },
+        "reels_video": {
+          "name": "reels_video",
+          "value": "\"posts\".\"formato\" <> 'reels' OR \"posts\".\"midia\" = 'video'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.influenciadores": {
+      "name": "influenciadores",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "nome": {
+          "name": "nome",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "arroba": {
+          "name": "arroba",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "seguidores": {
+          "name": "seguidores",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'ideia'"
+        },
+        "tipo_parceria": {
+          "name": "tipo_parceria",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "valor_centavos": {
+          "name": "valor_centavos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cupom": {
+          "name": "cupom",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "seguidores_ganhos": {
+          "name": "seguidores_ganhos",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "vendas": {
+          "name": "vendas",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "observacoes": {
+          "name": "observacoes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "influenciadores_arroba_unique": {
+          "name": "influenciadores_arroba_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "arroba"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "status_valido": {
+          "name": "status_valido",
+          "value": "\"influenciadores\".\"status\" IN ('ideia','aprovado','proximo_envio','parceria_ativa','descartado')"
+        },
+        "tipo_valido": {
+          "name": "tipo_valido",
+          "value": "\"influenciadores\".\"tipo_parceria\" IN ('envio_peca','permuta','valor_fixo','comissao')"
+        },
+        "tipo_obrigatorio": {
+          "name": "tipo_obrigatorio",
+          "value": "\"influenciadores\".\"status\" NOT IN ('proximo_envio','parceria_ativa') OR \"influenciadores\".\"tipo_parceria\" IS NOT NULL"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.tarefas": {
+      "name": "tarefas",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "titulo": {
+          "name": "titulo",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "descricao": {
+          "name": "descricao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "responsavel": {
+          "name": "responsavel",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "prioridade": {
+          "name": "prioridade",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'media'"
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'a_fazer'"
+        },
+        "prazo": {
+          "name": "prazo",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "prioridade_valida": {
+          "name": "prioridade_valida",
+          "value": "\"tarefas\".\"prioridade\" IN ('baixa','media','alta')"
+        },
+        "status_tarefa_valido": {
+          "name": "status_tarefa_valido",
+          "value": "\"tarefas\".\"status\" IN ('a_fazer','fazendo','concluida')"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
