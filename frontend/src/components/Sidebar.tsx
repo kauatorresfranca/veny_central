@@ -1,6 +1,6 @@
 import {
-  CalendarDays, LayoutDashboard, ListChecks, Megaphone,
-  Package, Truck, UserPlus, Users, type LucideIcon,
+  CalendarDays, LayoutDashboard, ListChecks, Megaphone, Package,
+  ShoppingBag, Truck, UserPlus, Users, type LucideIcon,
 } from "lucide-react";
 import { NavLink } from "react-router";
 import "./sidebar.css";
@@ -15,11 +15,12 @@ const GRUPOS: { titulo: string; modulos: Modulo[] }[] = [
   ] },
   { titulo: "Operação", modulos: [
     { nome: "Tarefas", icone: ListChecks, rota: "/tarefas" },
-    { nome: "Estoque", icone: Package },
+    { nome: "Pedidos", icone: ShoppingBag, rota: "/pedidos" },
+    { nome: "Estoque", icone: Package, rota: "/estoque" },
     { nome: "Logística", icone: Truck },
   ] },
   { titulo: "Relacionamento", modulos: [
-    { nome: "Clientes", icone: Users },
+    { nome: "Clientes", icone: Users, rota: "/clientes" },
     { nome: "Leads", icone: UserPlus },
   ] },
 ];

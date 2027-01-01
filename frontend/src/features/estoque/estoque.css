@@ -1,0 +1,11 @@
+.linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 20px 0 12px; }
+.linha input[type="number"] { width: 110px; }
+.tabela { overflow-x: auto; margin-top: 20px; background: var(--vidro); border: 1px solid var(--borda); border-radius: 16px; }
+.tabela table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+.tabela th, .tabela td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--borda); }
+.produtos tbody tr { cursor: pointer; }
+.produtos tbody tr:hover { background: var(--vidro); }
+.produtos .nome { border: 0; background: none; padding: 0; font-weight: 600; }
+.qtd { min-width: 52px; }
+.qtd.baixo { border-color: var(--alerta); color: var(--alerta); }
+.qtd[aria-pressed="true"], .qtd[aria-pressed="true"]:hover:enabled { background: var(--texto); color: #000; }

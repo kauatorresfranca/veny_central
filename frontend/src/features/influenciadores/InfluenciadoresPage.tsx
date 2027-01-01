@@ -3,6 +3,7 @@ import { listar } from "./api";
 import Painel from "./Painel";
 import { PARCERIAS, STATUS, type Influenciador } from "./types";
 import "./influenciadores.css";
+import { Image } from "lucide-react";
 
 export default function InfluenciadoresPage() {
   const [lista, setLista] = useState<Influenciador[]>([]);
@@ -31,12 +32,14 @@ export default function InfluenciadoresPage() {
         ))}
       </div>
       {erro && <p role="alert">{erro}</p>}
-      <div className="tabela">
+      <div className="tabela" data-vazio="Os influenciadores aparecerão aqui.">
         <table>
           <thead><tr>{["Nome", "Seguidores", "Status", "Parceria", "Cupom", "Ganhos", "Vendas", ""].map((c, i) => <th key={i}>{c}</th>)}</tr></thead>
           <tbody>
             {visiveis.map((i) => (
               <tr key={i.id}>
+                <td><span className="foto"><Image size={18} aria-hidden /></span>
+                <span style={{ display: "inline-block", verticalAlign: "middle" }}>{i.nome}<small>@{i.arroba}</small></span></td>
                 <td>{i.nome}<small>@{i.arroba}</small></td>
                 <td>{n(i.seguidores)}</td>
                 <td><span className="selo">{STATUS[i.status]}</span></td>

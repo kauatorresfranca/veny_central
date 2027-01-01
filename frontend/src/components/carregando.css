@@ -1,0 +1,19 @@
+.barra { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 100; overflow: hidden; }
+.barra::after { content: ""; display: block; width: 35%; height: 100%; background: var(--texto); animation: correr 1s ease-in-out infinite; }
+@keyframes correr { from { translate: -100% 0; } to { translate: 300% 0; } }
+
+/* esqueleto enquanto a lista ainda está vazia */
+body.carregando .tabela:has(tbody:empty)::after,
+body.carregando .quadro .dia:not(:has(.card))::after {
+  content: ""; display: block; height: 96px; margin: 12px; border-radius: 10px;
+  background: linear-gradient(100deg, var(--vidro) 30%, rgba(255,255,255,.14) 50%, var(--vidro) 70%) 0 0 / 200% 100%;
+  animation: brilho 1.2s linear infinite;
+}
+@keyframes brilho { to { background-position: -200% 0; } }
+
+/* evita clique duplo em salvar */
+body.carregando button.principal { pointer-events: none; opacity: .6; }
+
+.avancado summary { cursor: pointer; color: var(--suave); }
+.avancado label { display: grid; gap: 6px; margin-top: 10px; }
+.variacao { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 6px; }

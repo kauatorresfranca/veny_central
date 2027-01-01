@@ -3,6 +3,7 @@ import { validatorCompiler, serializerCompiler, hasZodFastifySchemaValidationErr
 import { postsRoutes } from "./modules/posts/posts.routes";
 import { influenciadoresRoutes } from "./modules/influenciadores/influenciadores.routes";
 import { tarefasRoutes } from "./modules/tarefas/tarefas.routes";
+import { estoqueRoutes } from "./modules/estoque/estoque.routes";
 
 const app = Fastify({ logger: true });
 
@@ -30,5 +31,5 @@ app.setSerializerCompiler(serializerCompiler);
 app.register(postsRoutes, { prefix: "api/posts" });
 app.register(influenciadoresRoutes, { prefix: "/api/influenciadores" });
 app.register(tarefasRoutes, { prefix: "/api/tarefas" });
-
+app.register(estoqueRoutes, { prefix: "/api/estoque" });
 await app.listen({ port: 3000 });

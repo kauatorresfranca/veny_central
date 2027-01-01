@@ -1,0 +1,9 @@
+.janela { width: min(460px, calc(100% - 32px)); padding: 20px; color: var(--texto); background: #1c1c20; border: 1px solid var(--borda); border-radius: 20px; }
+.janela::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(6px); }
+.janela-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.janela h2 { margin: 0; font-size: 1.2rem; }
+.janela form { display: grid; gap: 10px; }
+.janela input, .janela select { width: 100%; }
+/* os formulários de posts, influenciadores e tarefas também viram modal */
+aside.painel { inset: 0; margin: auto; width: min(420px, calc(100% - 32px)); height: fit-content; max-height: 90vh; background: #1c1c20; box-shadow: 0 0 0 100vmax rgba(0,0,0,.6); }
+.foto { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--vidro); color: var(--suave); vertical-align: middle; margin-right: 12px; }

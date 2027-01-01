@@ -1,7 +1,5 @@
 import { sql } from "drizzle-orm";
 import { check, date, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
-export * from "./influenciadoresSchema";
-export * from "./tarefas";
 
 export const posts = pgTable("posts", {
   id: serial("id").primaryKey(),
@@ -22,3 +20,7 @@ export const posts = pgTable("posts", {
   check("etapa_video", sql`${t.midia} = 'video' OR ${t.etapa} <> 'gerando_video'`),
   check("reels_video", sql`${t.formato} <> 'reels' OR ${t.midia} = 'video'`),
 ]);
+
+export * from "./influenciadoresSchema";
+export * from "./tarefas";
+export * from "./estoque";
