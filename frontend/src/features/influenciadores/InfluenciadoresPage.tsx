@@ -40,7 +40,6 @@ export default function InfluenciadoresPage() {
               <tr key={i.id}>
                 <td><span className="foto"><Image size={18} aria-hidden /></span>
                 <span style={{ display: "inline-block", verticalAlign: "middle" }}>{i.nome}<small>@{i.arroba}</small></span></td>
-                <td>{i.nome}<small>@{i.arroba}</small></td>
                 <td>{n(i.seguidores)}</td>
                 <td><span className="selo">{STATUS[i.status]}</span></td>
                 <td>{i.tipo_parceria ? PARCERIAS[i.tipo_parceria] : "—"}</td>

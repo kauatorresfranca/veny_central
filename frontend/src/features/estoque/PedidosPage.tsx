@@ -12,6 +12,9 @@ export default function PedidosPage() {
   const [busca, setBusca] = useState("");
   const [erro, setErro] = useState("");
 
+const [clientes, setClientes] = useState<{ id: number; nome: string }[]>([]);
+useEffect(() => { fetch("/api/clientes").then((r) => r.json()).then(setClientes); }, []);
+
   const carregar = () => Promise.all([pedir<Pedido[]>("/pedidos"), pedir<Item[]>("/itens")])
     .then(([p, i]) => { setPedidos(p); setItens(i.filter((x) => x.tipo === "produto")); })
     .catch((e: Error) => setErro(e.message));
@@ -31,7 +34,7 @@ export default function PedidosPage() {
 
   const finalizar = () => executar(async () => {
     await pedir("/pedidos", "POST", {
-      cliente, produtos: carrinho.map((c) => ({ item_id: c.item.id, quantidade: c.quantidade })),
+      cliente_id: Number(cliente), produtos: carrinho.map((c) => ({ item_id: c.item.id, quantidade: c.quantidade })),
     });
     setCarrinho([]); setCliente(""); setCriando(false);
   });
@@ -46,6 +49,10 @@ export default function PedidosPage() {
         <button className="principal" onClick={() => setCriando(true)}>Novo pedido</button>
       </header>
       <div className="linha">
+        <select aria-label="Cliente" value={cliente} onChange={(e) => setCliente(e.target.value)}>
+        <option value="">Escolha o cliente</option>
+        {clientes.map((c) => <option key={c.id} value={c.id}>{c.nome}</option>)}
+        </select>
         <input type="search" placeholder="Buscar cliente" aria-label="Buscar cliente" value={busca} onChange={(e) => setBusca(e.target.value)} />
       </div>
       {erro && !criando && <p role="alert">{erro}</p>}

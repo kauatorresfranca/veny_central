@@ -24,3 +24,4 @@ export const posts = pgTable("posts", {
 export * from "./influenciadoresSchema";
 export * from "./tarefas";
 export * from "./estoque";
+export * from "./clientes";

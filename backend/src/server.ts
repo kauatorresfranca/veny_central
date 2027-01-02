@@ -4,6 +4,8 @@ import { postsRoutes } from "./modules/posts/posts.routes";
 import { influenciadoresRoutes } from "./modules/influenciadores/influenciadores.routes";
 import { tarefasRoutes } from "./modules/tarefas/tarefas.routes";
 import { estoqueRoutes } from "./modules/estoque/estoque.routes";
+import { clientesRoutes } from "./modules/clientes/clientes.routes";
+
 
 const app = Fastify({ logger: true });
 
@@ -32,4 +34,5 @@ app.register(postsRoutes, { prefix: "api/posts" });
 app.register(influenciadoresRoutes, { prefix: "/api/influenciadores" });
 app.register(tarefasRoutes, { prefix: "/api/tarefas" });
 app.register(estoqueRoutes, { prefix: "/api/estoque" });
+app.register(clientesRoutes, { prefix: "/api/clientes" });
 await app.listen({ port: 3000 });

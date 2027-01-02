@@ -3,6 +3,8 @@ import { and, asc, desc, eq, gt, gte, inArray, ne, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "../../db/index";
 import { movimentacoes, pedidos, produtos, variantes } from "../../db/estoque";
+import { clientes } from "../../db/clientes";
+
 
 const falha = (mensagem: string) => Object.assign(new Error(mensagem), { statusCode: 400 });
 const id = z.object({ id: z.coerce.number().int().positive() });
@@ -16,7 +18,7 @@ const grade = z.object({
 });
 const novoProduto = grade.extend({ nome: texto, categoria: texto, tipo: z.enum(produtos.tipo.enumValues) });
 const novoPedido = z.object({
-  cliente: texto,
+  cliente_id: z.number().int(),
   produtos: z.array(z.object({ item_id: z.number().int(), quantidade: z.number().int().positive() })).min(1),
 });
 
@@ -68,7 +70,9 @@ export const estoqueRoutes: FastifyPluginAsyncZod = async (app) => {
 
   app.post("/pedidos", { schema: { body: novoPedido } }, async (req, reply) => {
     const pedido = await db.transaction(async (tx) => {
-      const [p] = await tx.insert(pedidos).values({ cliente: req.body.cliente }).returning();
+     const [c] = await tx.select().from(clientes).where(eq(clientes.id, req.body.cliente_id));
+      if (!c) throw falha("Cliente não encontrado");
+      const [p] = await tx.insert(pedidos).values({ cliente: c.nome, cliente_id: c.id }).returning();
       for (const { item_id, quantidade } of req.body.produtos) {
         const [ok] = await tx.update(variantes)
           .set({ quantidade: sql`${variantes.quantidade} - ${quantidade}` })

@@ -43,6 +43,13 @@
       "when": 1798842765225,
       "tag": "0005_brainy_monster_badoon",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798895933810,
+      "tag": "0006_silent_retro_girl",
+      "breakpoints": true
     }
   ]
 }

@@ -1,4 +1,5 @@
 import { integer, jsonb, pgTable, serial, text, timestamp, unique } from "drizzle-orm/pg-core";
+import { clientes } from "./clientes"
 
 export const produtos = pgTable("produtos", {
   id: serial("id").primaryKey(),
@@ -20,6 +21,7 @@ export const variantes = pgTable("variantes", {
 
 export const pedidos = pgTable("pedidos", {
   id: serial("id").primaryKey(),
+  cliente_id: integer("cliente_id").references(() => clientes.id),
   cliente: text("cliente").notNull(),
   status: text("status", { enum: ["novo", "enviado", "cancelado"] }).notNull().default("novo"),
   criado_em: timestamp("criado_em", { withTimezone: true }).notNull().defaultNow(),
